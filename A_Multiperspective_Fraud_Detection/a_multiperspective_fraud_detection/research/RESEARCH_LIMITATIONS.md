@@ -1,0 +1,7 @@
+# Limits on interpretation
+
+The original CSV lacks verified outcomes, participant histories, event traces, reliable identifiers and long-term coverage. Conflicting labels and flow-shaped strings undermine attribution. No fraud probability, economic savings, real-world prevalence or causality is established. A two-day sample cannot demonstrate concept drift. Amount and quantity may reflect later cancellations. Zero and missing values remain in historical evaluation while the live form requires positive values.
+
+The selected policy has near-chance discrimination and a high false-positive rate. Calibrated scores concentrate in a narrow interval, so relative risk categories can exaggerate differences and uncertainty rules may overload reviewers. Never use this model to deny transactions. Repeated benchmark reads are reproducibility checks on the same split. New research decisions require a fresh independent cohort. Seven matched alternatives offer little statistical power.
+
+The ANN is compact and evaluated on a single grouped holdout. Timing is local, machine dependent and excludes external network delay. Staff feedback quality depends on evidence review. No genuine feedback, commercial API integration, production traffic, external deployment or actual financial loss information was available. Validate against documented transaction data with independent outcomes before considering deployment.

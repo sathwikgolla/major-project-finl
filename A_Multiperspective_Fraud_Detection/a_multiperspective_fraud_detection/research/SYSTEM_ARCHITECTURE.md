@@ -1,0 +1,9 @@
+# System architecture
+
+Django retains the Remote_User and Service_Provider applications, templates, URLs and MySQL default. The opt-in lab uses SQLite. Registration and profile use ClientRegister_Model. Django auth handles provider sessions. Staff guards cover legacy data views as well as the new workspace.
+
+1. Service_Provider/features.py normalizes CSV headers and defines the schema shared by training and inference. experiments.py trains and evaluates. monitor.py handles distribution and perturbation studies.
+2. lifecycle.py obtains a nonblocking local file lock, creates a Version, reads eligible Review rows if requested, evaluates a candidate and atomically replaces a private temporary file. The signed Joblib bundle contains encoder, tree, calibrator, logistic peer, isolation model, reference distributions, support and observed prices. The ANN is a research artifact only.
+3. Activation locks version rows, checks signature before deserialization, checks schema, validation AP, malformed-input results, SHAP reconstruction and a scoring probe, then switches the active flag within a transaction. Candidate training leaves current inference available. A bounded process cache uses version, digest, modification time and size. No artifact upload route exists.
+4. Remote forms and api.py call the same submit function. Validation, transformation, scoring, SHAP, legacy fraud_detection and linked Prediction writes feed desk.py. Score, decision, timing, explanation and version remain separate from mutable review status. Review history is append-only through these views. Event records operational actions and optional drift snapshots.
+5. Dashboard and charts read database records and staff-only run images. New dashboard totals cover enhanced predictions. Legacy status, ratio and export also include old records. Access to the research dashboard requires staff. Only superusers may train, promote, roll back and run alternatives.

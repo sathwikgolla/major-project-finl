@@ -1,0 +1,6 @@
+*.csv -text
+*.png binary
+*.jpg binary
+*.swf binary
+*.keras binary
+*.cmd text eol=crlf

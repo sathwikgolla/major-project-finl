@@ -1,0 +1,38 @@
+{% extends 'SProvider/panel.html' %}
+{% block content %}
+<h2>Fraud review and model performance</h2>
+<p>Scored transactions · Experimental scores reflect the supplied labels. Only decisions with evidence count as verified.</p>
+<div class="tiles"><div>Total<b>{{total}}</b></div><div>Predicted fraud<b>{{flagged}}</b></div><div>Verified fraud<b>{{verified}}</b></div><div>Awaiting review<b>{{pending}}</b></div><div>Unusual<b>{{anomalies}}</b></div></div>
+{% for b in bands %}<p>{{b.band}} <meter min="0" max="{{total}}" value="{{b.n}}"></meter> {{b.n}}</p>{% empty %}<p>No scored transactions yet.</p>{% endfor %}
+<p>Processing time in ms {% for k,v in stats.items %} · {{k}} {{v|floatformat:2}}{% empty %} · No timings{% endfor %}</p>
+<h3>Review queue</h3>
+<section><table><tr><th>Case</th><th>Score / 100</th><th>Priority</th><th>Reason</th><th>Status</th></tr>
+{% for p in queue %}<tr><td><a href="{% url 'review' p.id %}">#{{p.id}}</a></td><td>{{p.score|floatformat:2}} · {{p.band}}</td><td>{{p.priority}}</td><td>{{p.reasons|join:", "}}</td><td>{{p.status}}</td></tr>{% empty %}<tr><td colspan="5">Queue clear</td></tr>{% endfor %}</table></section>
+<details><summary>Recent transactions and review history</summary>{% for p in latest %}<a href="{% url 'review' p.pk %}">#{{p.id}} · {{p.status}}</a> {% empty %}No records{% endfor %}</details>
+<h3>Score a CSV</h3>
+<p>Upload up to 50 unlabelled rows, 512 KiB maximum. Results download in input order.</p>
+<form method="post" enctype="multipart/form-data" action="{% url 'api_csv' %}">{% csrf_token %}<input type="file" name="file" accept=".csv" required> <button>Download scores</button></form>
+<h3>Distribution changes · {{n}} recent active-version records</h3>
+<p>{{error}} Warnings compare incoming data with training data. Small samples can be misleading.</p>
+<section><table><tr><th>Field</th><th>Distance</th><th>Missing</th><th>Unknown</th><th>Warning</th></tr>
+{% for k,r in live.items %}<tr><td>{{k}}</td><td>{{r.test}} {{r.value|floatformat:3}} <meter value="{{r.value}}"></meter></td><td>{{r.missing|floatformat:3}}</td><td>{{r.unknown|floatformat:3}}</td><td>{{r.warning|yesno:"Check,–"}}</td></tr>{% empty %}<tr><td>No monitoring window</td></tr>{% endfor %}</table></section>
+<h3>Training and version history</h3>
+{% if user.is_superuser %}<form method="post" action="{% url 'manage' %}">{% csrf_token %}<label><input type="checkbox" name="feedback"> Include verified feedback</label> <button>Train candidate</button></form>{% endif %}
+{% for v in versions %}<div><a href="?version={{v.pk}}#evaluation">Version {{v.pk}}</a> · {{v.created}} · {{v.report.winner}} · {{v.state}} {{v.error}} {% if v.active %}<strong>Active</strong>{% elif user.is_superuser and v.report %}<form style="display:inline" method="post" action="{% url 'manage' %}">{% csrf_token %}<button name="activate" value="{{v.pk}}">{% if v.state == 'approved' %}Roll back{% else %}Approve and activate{% endif %}</button></form>{% endif %}</div>{% empty %}No training runs yet.{% endfor %}
+{% if selected.report %}{% with r=selected.report %}
+<h3 id="evaluation">Held-out experiment · Version {{selected.pk}} · {{r.winner}}</h3>
+<p>Calibration {{r.method}} · Verified additions {{r.feedback}} · Simulated oracle F1 {{r.oracle}}</p>
+<section><table><tr><th>Algorithm</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC AUC</th><th>AP</th><th>Brier</th></tr>
+{% for k,a in r.comparison.items %}<tr><td>{{k}}</td><td>{{a.accuracy|floatformat:4}}</td><td>{{a.precision|floatformat:4}}</td><td>{{a.recall|floatformat:4}}</td><td>{{a.F1|floatformat:4}}</td><td>{{a.AUC|floatformat:4}}</td><td>{{a.AP|floatformat:4}}</td><td>{{a.Brier|floatformat:4}}</td></tr>{% endfor %}</table></section>
+<details><summary>Calibration, hypothetical costs and defensive tests</summary><pre>{{r.calibration}}
+
+{{r.cost}}
+
+{{r.malformed}}
+
+{{r.robustness}}</pre></details>
+<p>SHAP plots explain raw model outputs. Drift and perturbation charts use simulations. Costs use hypothetical units.</p>
+<div class="plots">{% for name in plots %}<div><strong>{{name|capfirst}}</strong><img loading="lazy" src="{% url 'plot' selected.pk name %}" alt="{{name}}"></div>{% endfor %}</div>
+{% endwith %}{% endif %}
+<details><summary>Audit history</summary>{% for e in events %}<p>{{e.created}} · {{e.actor}} · {{e.action}}</p>{% empty %}No events{% endfor %}</details>
+{% endblock %}

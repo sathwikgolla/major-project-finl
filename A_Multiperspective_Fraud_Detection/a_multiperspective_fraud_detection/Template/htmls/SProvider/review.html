@@ -1,0 +1,15 @@
+{% extends 'SProvider/panel.html' %}
+{% block content %}
+<p><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+<h2>Case {{p.pk}} · {{p.status}}</h2>
+<p>Version {{p.version_id}} · {{p.record.Prediction}} · {{p.score|floatformat:3}} / 100 · {{p.band}} · Anomaly {{p.anomaly|floatformat:4}}</p>
+<details><summary>Submitted values</summary>{% for k,v in data.items %}{{k}} · {{v}}<br>{% endfor %}</details>
+<h3>SHAP contributions</h3>
+<p>Positive values increase the tree output from {{p.explanation.base|floatformat:5}}. Negative values decrease it. Effects are before calibration, in log odds for gradient boosting and XGBoost. They do not establish causation.</p>
+<table><tr><th>Attribute</th><th>Model input</th><th>Effect</th></tr>{% for k,value,v in effects %}<tr><td>{{k}}</td><td>{{value}}</td><td>{% if v > 0 %}+{% endif %}{{v|floatformat:6}}</td></tr>{% endfor %}</table>
+<h3>Record a review</h3>
+<form method="post">{% csrf_token %}<select name="decision"><option value="uncertain">Uncertain</option><option value="verify">Request verification</option><option value="legitimate">Verified legitimate</option><option value="fraud">Confirmed fraud</option></select>
+<p><textarea name="comments" required placeholder="Review comments" maxlength="2000"></textarea> <input name="evidence" maxlength="300" placeholder="Evidence reference"></p><button>Save review</button></form>
+{% for r in p.review_set.all %}<p>{{r.created}} · {{r.reviewer}} · {{r.decision}} · {{r.comments}} · {{r.evidence}}</p>{% empty %}No prior decisions{% endfor %}
+{% if user.is_superuser %}<form method="post">{% csrf_token %}<button name="decision" value="alternative">Check explanation stability</button></form><p>{{alt|default:""}} Observed price alternatives only. Exploratory model behaviour cannot establish intent.</p>{% endif %}
+{% endblock %}

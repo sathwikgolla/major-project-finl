@@ -1,0 +1,19 @@
+{
+  "status": {
+    "valid": 200,
+    "duplicate": 200,
+    "unknown": 200,
+    "extreme": 200,
+    "optional blank": 200,
+    "missing": 400,
+    "negative": 400,
+    "bad quantity": 400,
+    "invalid date": 400,
+    "bad type": 400,
+    "malformed": 400,
+    "invalid schema": 400
+  },
+  "application_error_rate": 0.0,
+  "rejection_rate": 0.5833333333333334,
+  "distinct_records": 4
+}

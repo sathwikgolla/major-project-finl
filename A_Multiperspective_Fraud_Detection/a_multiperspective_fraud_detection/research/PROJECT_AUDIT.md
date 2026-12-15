@@ -1,0 +1,9 @@
+# Fraud Detection in Multi-Participant E-Commerce Using a Multi-Perspective Method
+
+Pre-change checkpoint b76c068, branch checkpoint/pre-enhancement. The outer folder also includes a report and video. The project ships a virtual environment, IDE metadata, Datastructure.txt, a MySQL dump, Datasets.csv and Results.csv. Use a clean environment.
+
+Django routes in a_multiperspective_fraud_detection point to Remote_User (registration, custom session login, profile, transaction form) and Service_Provider (provider login, user list, training, charts, ratios, predictions and XLS export). Templates live in Template/htmls. Remote_User owns ClientRegister_Model, fraud_detection, detection_accuracy and detection_ratio. Service_Provider initially has no models. The seven old migrations include unrelated post/review tables and omit current transaction tables and profile fields. Dump migration 0006 differs in case.
+
+System Python 3.14.3, Django 4.2.29, sklearn 1.9.1. Running python manage.py check failed importing django.conf.urls.url. Both local MySQL services were stopped. Passwords used direct equality, the provider had shared source credentials, provider pages lacked guards, login deleted accuracy records and the ratio view divided by zero on empty data.
+
+Both training paths fit CountVectorizer on all Order_ID strings before an unseeded 80/20 row split. Prediction fits NB, LinearSVC, logistic regression and decision tree then refits them inside a hard vote on every POST. Provider training also uses a single ExtraTree and overwrites Results.csv. No saved model. Three seeded reproductions of prediction ML code (0,1,2) gave voting accuracy 50.00%, 53.26%, 50.19% in 699.53, 645.35, 611.42 ms including CSV and test prediction but excluding HTTP, reports and database. Grouped comparisons supersede these leakage-prone runs.

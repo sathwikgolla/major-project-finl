@@ -1,0 +1,16 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+<style>
+.lab{max-width:1170px;margin:28px auto;padding:clamp(14px,3vw,36px);background:#fffdf9;color:#24282c;font:16px/1.5 system-ui;box-shadow:0 4px 20px #13081033}
+.lab h2,.lab h3{color:#78172b;line-height:1.18;margin:1.35em 0 .6em}.lab h2{font-size:30px;margin-top:0}
+.lab a{color:#811d33;font-weight:600}.lab section{overflow:auto;margin:16px 0}.lab table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.lab td,.lab th{padding:9px;border-bottom:1px solid #ddd5cc}.lab th{background:#f5eee7}
+.lab button,.lab select,.lab input,.lab textarea{font:inherit;padding:8px;border:1px solid #a28d86;max-width:95%}
+.lab button{color:white;background:#812;cursor:pointer}.lab form{margin:12px 0}
+.tiles,.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}
+.tiles div{border-top:3px solid #812;background:#f7f1e9;padding:16px}.tiles b{display:block;font-size:28px}
+.plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.plots img{width:100%}
+.lab summary{cursor:pointer;padding:10px 0;color:#812;font-weight:bold}.lab pre{white-space:pre-wrap;overflow-wrap:anywhere}.lab small{color:#665850}
+</style>
+<main class="lab">{% block content %}{% endblock %}</main>
+{% endblock %}
